@@ -59,10 +59,10 @@
                         <span class="wl-status none">ثبت‌نشده</span>
                         {% endif %}
                     </td>
-                    <td class="wl-num">{{ row.totals.worked|floatformat:2|fa }}</td>
-                    <td class="wl-num">{{ row.totals.allocated|floatformat:2|fa }}</td>
+                    <td class="wl-num">{{ row.totals.worked|hours_hm|fa }}</td>
+                    <td class="wl-num">{{ row.totals.allocated|hours_hm|fa }}</td>
                     <td class="wl-num {% if row.totals.remaining < 0 %}text-danger{% endif %}">
-                        {{ row.totals.remaining|floatformat:2|fa }}
+                        {{ row.totals.remaining|hours_hm|fa }}
                     </td>
                     <td class="wl-actions-cell">
                         <a href="{% url 'worklog:admin-detail' row.user.pk %}?year={{ year }}&month={{ month }}"

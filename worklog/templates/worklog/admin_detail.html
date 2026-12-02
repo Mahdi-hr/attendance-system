@@ -49,19 +49,19 @@
     <div class="wl-stats">
         <div class="wl-stat">
             <span>ساعت کار سیستم</span>
-            <strong>{{ matrix.total_worked|floatformat:2|fa }}</strong>
+            <strong>{{ matrix.total_worked|hours_hm|fa }}</strong>
         </div>
         <div class="wl-stat">
             <span>مأموریت شرکتی (خودکار)</span>
-            <strong>{{ matrix.total_errand|floatformat:2|fa }}</strong>
+            <strong>{{ matrix.total_errand|hours_hm|fa }}</strong>
         </div>
         <div class="wl-stat">
             <span>جمع تخصیص (پروژه + مأموریت شرکتی)</span>
-            <strong>{{ matrix.total_allocated|floatformat:2|fa }}</strong>
+            <strong>{{ matrix.total_allocated|hours_hm|fa }}</strong>
         </div>
         <div class="wl-stat {% if matrix.total_remaining < 0 %}danger{% endif %}">
             <span>باقی‌مانده</span>
-            <strong>{{ matrix.total_remaining|floatformat:2|fa }}</strong>
+            <strong>{{ matrix.total_remaining|hours_hm|fa }}</strong>
         </div>
     </div>
 

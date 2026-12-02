@@ -27,11 +27,11 @@
                            class="wl-input" data-day="{{ cell.day }}"
                            inputmode="decimal" aria-label="{{ row.project.name }} روز {{ cell.day }}">
                     {% else %}
-                    <span class="wl-val">{% if cell.value %}{{ cell.value|floatformat:2|fa }}{% else %}—{% endif %}</span>
+                    <span class="wl-val">{% if cell.value %}{{ cell.value|hours_hm|fa }}{% else %}—{% endif %}</span>
                     {% endif %}
                 </td>
                 {% endfor %}
-                <td class="wl-row-total">{{ row.total|floatformat:2|fa }}</td>
+                <td class="wl-row-total">{{ row.total|hours_hm|fa }}</td>
             </tr>
             {% endfor %}
 
@@ -43,10 +43,10 @@
                 </td>
                 {% for cell in matrix.errand_cells %}
                 <td>
-                    {% if cell.value %}{{ cell.value|floatformat:2|fa }}{% else %}—{% endif %}
+                    {% if cell.value %}{{ cell.value|hours_hm|fa }}{% else %}—{% endif %}
                 </td>
                 {% endfor %}
-                <td class="wl-row-total">{{ matrix.errand_total|floatformat:2|fa }}</td>
+                <td class="wl-row-total">{{ matrix.errand_total|hours_hm|fa }}</td>
             </tr>
 
             <tr class="wl-other-row">
@@ -70,38 +70,38 @@
                            class="wl-input wl-other-input" data-day="{{ cell.day }}"
                            inputmode="decimal" aria-label="سایر روز {{ cell.day }}">
                     {% else %}
-                    <span class="wl-val">{% if cell.value %}{{ cell.value|floatformat:2|fa }}{% else %}—{% endif %}</span>
+                    <span class="wl-val">{% if cell.value %}{{ cell.value|hours_hm|fa }}{% else %}—{% endif %}</span>
                     {% endif %}
                 </td>
                 {% endfor %}
-                <td class="wl-row-total">{{ matrix.other_total|floatformat:2|fa }}</td>
+                <td class="wl-row-total">{{ matrix.other_total|hours_hm|fa }}</td>
             </tr>
         </tbody>
         <tfoot>
             <tr class="wl-worked-row">
                 <td class="wl-sticky wl-title-col">ساعت کار سیستم (حضور + مأموریت)</td>
                 {% for day in matrix.days %}
-                <td>{{ day.worked|floatformat:2|fa }}</td>
+                <td>{{ day.worked|hours_hm|fa }}</td>
                 {% endfor %}
-                <td class="wl-row-total">{{ matrix.total_worked|floatformat:2|fa }}</td>
+                <td class="wl-row-total">{{ matrix.total_worked|hours_hm|fa }}</td>
             </tr>
             <tr class="wl-total-row">
                 <td class="wl-sticky wl-title-col">جمع کل (پروژه + مأموریت شرکتی)</td>
                 {% for day in matrix.days %}
                 <td class="wl-day-alloc" data-day="{{ day.day }}">
-                    {{ day.allocated|floatformat:2|fa }}
+                    {{ day.allocated|hours_hm|fa }}
                 </td>
                 {% endfor %}
-                <td class="wl-row-total">{{ matrix.total_allocated|floatformat:2|fa }}</td>
+                <td class="wl-row-total">{{ matrix.total_allocated|hours_hm|fa }}</td>
             </tr>
             <tr class="wl-remain-row">
                 <td class="wl-sticky wl-title-col">باقی‌مانده</td>
                 {% for day in matrix.days %}
                 <td class="wl-day-remain {% if day.remaining < 0 %}over{% endif %}" data-day="{{ day.day }}">
-                    {{ day.remaining|floatformat:2|fa }}
+                    {{ day.remaining|hours_hm|fa }}
                 </td>
                 {% endfor %}
-                <td class="wl-row-total">{{ matrix.total_remaining|floatformat:2|fa }}</td>
+                <td class="wl-row-total">{{ matrix.total_remaining|hours_hm|fa }}</td>
             </tr>
         </tfoot>
     </table>

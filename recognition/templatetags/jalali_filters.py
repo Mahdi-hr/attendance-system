@@ -1,3 +1,5 @@
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+
 from django import template
 import jdatetime
 from django.utils import timezone
@@ -63,6 +65,26 @@ _FA_TRANS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 @register.filter
 def fa(value):
     return str(value).translate(_FA_TRANS)
+
+
+@register.filter
+def hours_hm(value):
+    """ساعت اعشاری را به قالب ساعت:دقیقه تبدیل می‌کند (۷.۵ → ۷:۳۰)."""
+    if value is None or value == '':
+        return '0:00'
+    try:
+        total_minutes = int(
+            (Decimal(str(value)) * 60).quantize(
+                Decimal('1'), rounding=ROUND_HALF_UP,
+            )
+        )
+    except (InvalidOperation, TypeError, ValueError):
+        return value
+    sign = '-' if total_minutes < 0 else ''
+    total_minutes = abs(total_minutes)
+    return '%s%d:%02d' % (
+        sign, total_minutes // 60, total_minutes % 60,
+    )
 
 
 @register.filter
